@@ -1,10 +1,10 @@
 ## Token API
 
+### 作用： 
+- 以帐号密码方式新建token
 
 ### 请求URL： 
 - ` http://xx.com/back_end/api/v1/token/`
-
----
 
 ### 请求方式：
 - POST 
