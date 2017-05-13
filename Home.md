@@ -2,5 +2,5 @@
 
 1. [Token](https://github.com/Mrdaigithub/crm/wiki/Token-API)
 2. [Role](https://github.com/Mrdaigithub/crm/wiki/Role-API)
-3. [Permission](#)
+3. [Permission](https://github.com/Mrdaigithub/crm/wiki/Permission-API)
 4. [User](#)
