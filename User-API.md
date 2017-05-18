@@ -30,7 +30,7 @@
 	},
 	{
 		"user_id": "2",
-		"user_username": "kefu",
+		"username": "kefu",
 		"user_state": "0",
 		"user_tel": "13477777777",
 		"role_id": "2",
@@ -46,10 +46,10 @@
 |:-----  |:-----|-----|
 |user_id|Number|用户ID|
 |username|String|用户名|
-|user_state|Number|用户当前启用状态|
+|user_state|Number|用户启用状态|
 |user_tel|Number|用户手机号|
-|role_id|Number|用户所在权限组ID|
-|role_name|Number|用户所在权限组名称|
+|role_id|Number|权限组ID|
+|role_name|String|权限组名称|
 
 
  ### 错误状态码 
@@ -59,7 +59,7 @@
 |40010|缺少token参数|
 |40014|无效的token|
 |42001|token参数过期|
-|48001|权限不足|
+|48001|当前用户权限不足|
 
 
 ***
@@ -78,25 +78,22 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|token|是  |String |当前用户token|
 |role_id|是  |Number|权限组ID|
 |username|是  |String|新建的用户名|
 |password|是  |String|初始密码|
-|tel|是  |Number|用户的电话号码|
-|state|否  |Boolean|用户的启用状态|
+|user_tel|是  |String|用户的电话号码|
+|user_state|否  |Boolean|用户的启用状态|
 
 
  ### 返回示例
 
 ``` 
 {
-  "new_user": {
-    "id": "46",
-    "username": "username1",
-    "role_id": "2",
-    "tel": "13231398741",
-    "state": "0"
-  }
+	"user_id": "66",
+	"username": "user1",
+	"user_tel": "13000000001",
+	"user_state": "0",
+	"role_id": "40"
 }
 ```
 
@@ -104,7 +101,11 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----|
-|new_user|Object|新增的用户信息|
+|user_id|Number|新增的用户的ID|
+|username|String|新增的用户用户名|
+|user_tel|String|新增的用户的电话号码|
+|user_state|Number|新增的用户的启用状态|
+|role_id|Number|新增的用户所属的权限组ID|
 
 
  ### 错误状态码 
@@ -127,7 +128,7 @@
 - 删除指定用户
 
 ### 请求URL： 
-- ` http://xx.com/api/v1/user/ID`
+- ` http://xx.com/api/v1/users/ID`
 
 ### 请求方式：
 - DELETE
@@ -136,7 +137,6 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|token|是  |String |当前用户token|
 
 
  ### 返回示例
@@ -176,25 +176,22 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|token|是  |String |当前用户token|
 |role_id|是  |Number|权限组ID|
 |username|是  |String|要修改的用户名|
 |password|否  |String|要修改的密码|
-|tel|是  |Number|要修改的电话号码|
-|state|否  |Boolean|用户的启用状态|
+|user_tel|是  |Number|要修改的电话号码|
+|user_state|否  |Boolean|要修改的用户启用状态|
 
 
  ### 返回示例
 
 ``` 
 {
-  "new_user": {
-    "id": "46",
-    "username": "username1",
-    "role_id": "2",
-    "tel": "13231398741",
-    "state": "0"
-  }
+	"user_id": "67",
+	"username": "user",
+	"role_id": "40",
+	"user_tel": "1300000000201",
+	"user_state": "1"
 }
 ```
 
@@ -202,7 +199,9 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----|
-|new_user|Object|修改后的用户信息|
+|user_id|Number|被修改的用户ID|
+|user_id|Number|被修改的用户ID|
+|user_id|Number|被修改的用户ID|
 
 
  ### 错误状态码 
