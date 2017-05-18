@@ -5,7 +5,7 @@
 - 获取用户列表信息
 
 ### 请求URL： 
-- ` http://xx.com/api/v1/user/`
+- ` http://xx.com/api/v1/users/`
 
 ### 请求方式：
 - GET
@@ -14,40 +14,42 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|token|是  |String |当前用户token|
 
 
  ### 返回示例
 
 ``` 
-{
-  "user": [
-    {
-      "id": "1",
-      "username": "username",
-      "state": "1",
-      "tel": "13000000000",
-      "role_id": "1",
-      "role_name": "root组"
-    },
-    {
-      "id": "2",
-      "username": "username1",
-      "state": "0",
-      "tel": "13477777777",
-      "role_id": "2",
-      "role_name": "admin1"
-    },
-    ...
-  ]
-}
+[
+	{
+		"user_id": "1",
+		"username": "root",
+		"user_state": "1",
+		"user_tel": "13000000000",
+		"role_id": "1",
+		"role_name": "root组"
+	},
+	{
+		"user_id": "2",
+		"user_username": "kefu",
+		"user_state": "0",
+		"user_tel": "13477777777",
+		"role_id": "2",
+		"role_name": "admin1"
+	},
+        ...
+]
 ```
 
  ### 返回参数说明 
 
 |参数名|类型|说明|
 |:-----  |:-----|-----|
-|permission|Array|指定权限组的权限详情|
+|user_id|Number|用户ID|
+|username|String|用户名|
+|user_state|Number|用户当前启用状态|
+|user_tel|Number|用户手机号|
+|role_id|Number|用户所在权限组ID|
+|role_name|Number|用户所在权限组名称|
 
 
  ### 错误状态码 
