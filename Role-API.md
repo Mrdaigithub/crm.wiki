@@ -5,7 +5,7 @@
 - 获取role列表
 
 ### 请求URL： 
-- ` http://xx.com/api/v1/role/`
+- ` http://xx.com/api/v1/roles/`
 
 ### 请求方式：
 - GET
@@ -14,41 +14,37 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|token|是  |String |当前用户token|
 
 
  ### 返回示例
 
 ``` 
-  {
-  "role_list": [
-    {
-      "id": "1",
-      "role_name": "root组",
-      "state": "1",
-      "fixed": "1"
-    },
-    {
-      "id": "2",
-      "role_name": "admin1",
-      "state": "1",
-      "fixed": "0"
-    },
-    {
-      "id": "3",
-      "role_name": "admin2",
-      "state": "1",
-      "fixed": "0"
-    }
-  ]
-}
+[
+	{
+		"role_id": "1",
+		"role_name": "root组",
+		"role_state": "1",
+		"role_must": "1"
+	},
+	{
+		"role_id": "2",
+		"role_name": "admin1",
+		"role_state": "1",
+		"role_must": "0"
+	},
+        ...
+]
 ```
 
  ### 返回参数说明 
 
 |参数名|类型|说明|
 |:-----  |:-----|-----|
-|role_list|Array|role列表|
+|role_id|Number|权限组ID|
+|role_name|String|权限组名称|
+|role_permission|String|权限组权限细节|
+|role_state|Boolean|权限组启用状态|
+|role_must|Boolean|权限组是否为固化组|
 
 
  ### 错误状态码 
@@ -67,7 +63,7 @@
 - 新建一个权限组
 
 ### 请求URL： 
-- ` http://xx.com/back_end/api/v1/role/`
+- ` http://xx.com/api/v1/roles/`
 
 ### 请求方式：
 - POST
@@ -76,20 +72,18 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|token|是  |String |当前用户token|
-|new_role_info|是  |Object |新建的权限组信息|
+|new_role_name|是  |String |新建的权限组名称|
 
 
  ### 返回示例
 
 ``` 
 {
-  "new_role_info": {
-    "name": "admin-group",
-    "permission": "00000000000000000000000000000000000000000000000000000000000000000",
-    "state": false,
-    "fixed": false
-  }
+	"role_id": "50",
+	"role_name": "admin",
+	"role_permission": "00000000000000000000000000000000000000000000000000000000000000000",
+	"role_state": "0",
+	"role_must": "0"
 }
 ```
 
@@ -97,7 +91,11 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----|
-|token|String|新的用户认证密钥|
+|role_id|Number|新建的权限组ID|
+|role_name|String|新建的权限组名称|
+|role_permission|String|新建的权限组权限细节|
+|role_state|Boolean|新建的权限组启用状态|
+|role_must|Boolean|新建的权限组是否为固化组|
 
 
  ### 错误状态码 
@@ -118,7 +116,7 @@
 - 删除指定权限组
 
 ### 请求URL： 
-- ` http://xx.com/back_end/api/v1/role/ID
+- ` http://xx.com/api/v1/roles/ID
 
 ### 请求方式：
 - DELETE
@@ -127,7 +125,6 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|token|是  |String |当前用户token|
 
 
  ### 返回示例
@@ -157,7 +154,7 @@
 - 更新权限组启用状态
 
 ### 请求URL： 
-- ` http://xx.com/api/v1/role/state/ID`
+- ` http://xx.com/api/v1/roles/state/ID`
 
 ### 请求方式：
 - PATCH
@@ -166,21 +163,18 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|token|是  |String |当前用户token|
-|state|是  |Boolean|改变的权限组启用状态|
+|role_state|是  |Boolean|改变的权限组启用状态|
 
 
  ### 返回示例
 
 ``` 
 {
-  "role_info": {
-    "id": "41",
-    "role_name": "admin-group",
-    "permission": "00000000000000000000000000000000000000000000000000000000000000000",
-    "state": "1",
-    "fixed": "0"
-  }
+	"role_id": "51",
+	"role_name": "admin",
+	"role_permission": "00000000000000000000000000000000000000000000000000000000000000000",
+	"role_state": "1",
+	"role_must": "0"
 }
 ```
 
@@ -188,7 +182,11 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----|
-|role_info|Object|被改变启用状态的权限组的信息|
+|role_id|Number|权限组ID|
+|role_name|String|权限组名称|
+|role_permission|String|权限组权限细节|
+|role_state|Boolean|修改后的权限组启用状态|
+|role_must|Boolean|权限组是否为固化组|
 
 
  ### 错误状态码 
@@ -209,7 +207,7 @@
 - 更新权限组名称
 
 ### 请求URL： 
-- ` http://xx.com/api/v1/role/name/ID`
+- ` http://xx.com/api/v1/roles/name/ID`
 
 ### 请求方式：
 - PATCH
@@ -218,7 +216,6 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|token|是  |String |当前用户token|
 |new_role_name|是  |Boolean|改变的权限组名称|
 
 
@@ -226,13 +223,11 @@
 
 ``` 
 {
-  "role_info": {
-    "id": "40",
-    "role_name": "admin-group",
-    "permission": "00000000000000000000000000000000000000000000000000000000000000000",
-    "state": "0",
-    "fixed": "0"
-  }
+	"role_id": "52",
+	"role_name": "admins",
+	"role_permission": "00000000000000000000000000000000000000000000000000000000000000000",
+	"role_state": "0",
+	"role_must": "0"
 }
 ```
 
@@ -240,7 +235,11 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----|
-|role_info|Object|被改变名称的权限组的信息|
+|role_id|Number|权限组ID|
+|role_name|String|修改后的权限组名称|
+|role_permission|String|权限组权限细节|
+|role_state|Boolean|权限组启用状态|
+|role_must|Boolean|权限组是否为固化组|
 
 
  ### 错误状态码 
