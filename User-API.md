@@ -69,7 +69,7 @@
 - 新建用户
 
 ### 请求URL： 
-- ` http://xx.com/api/v1/user/`
+- ` http://xx.com/api/v1/users/`
 
 ### 请求方式：
 - POST
@@ -167,7 +167,7 @@
 - 更新指定用户信息
 
 ### 请求URL： 
-- ` http://xx.com/api/v1/user/ID`
+- ` http://xx.com/api/v1/users/ID`
 
 ### 请求方式：
 - PUT
@@ -200,8 +200,10 @@
 |参数名|类型|说明|
 |:-----  |:-----|-----|
 |user_id|Number|被修改的用户ID|
-|user_id|Number|被修改的用户ID|
-|user_id|Number|被修改的用户ID|
+|username|Number|修改后的用户名|
+|role_id|Number|修改后的权限组ID|
+|user_tel|Number|修改后的用户电话号码|
+|user_state|Number|修改后的用户启用状态|
 
 
  ### 错误状态码 
@@ -225,7 +227,7 @@
 - 更新用户启用状态
 
 ### 请求URL： 
-- ` http://xx.com/api/v1/user/state/ID`
+- ` http://xx.com/api/v1/users/state/ID`
 
 ### 请求方式：
 - PATCH
@@ -234,7 +236,6 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|token|是  |String |当前用户token|
 |state|是  |Boolean|用户的启用状态|
 
 
@@ -242,13 +243,11 @@
 
 ``` 
 {
-  "new_user": {
-    "id": "38",
-    "username": "username1",
-    "role_id": "40",
-    "tel": "13231398741",
-    "state": "1"
-  }
+	"user_id": "67",
+	"username": "user",
+	"role_id": "40",
+	"user_tel": "1300000000201",
+	"user_state": "1"
 }
 ```
 
@@ -256,7 +255,11 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----|
-|new_user|Object|修改启用状态后的用户信息|
+|user_id|Number|被修改的用户ID|
+|username|Number|用户名|
+|role_id|Number|权限组ID|
+|user_tel|Number|用户电话号码|
+|user_state|Number|修改后的用户启用状态|
 
 
  ### 错误状态码 
