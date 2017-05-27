@@ -2,7 +2,7 @@
 
 
 ### 功能描述： 
-- 以帐号密码方式新建token
+- 以帐号密码方式新建admin_token
 
 ### 请求URL： 
 - ` http://xx.com/back_end/api/v1/token/`
@@ -14,15 +14,15 @@
 
 |参数名|必选|类型|说明|
 |:----    |:---|:----- |-----   |
-|username |是  |String |用户名   |
-|password |是  |String | 密码    |
+|admin_name|是  |String |用户名   |
+|admin_password|是  |String | 密码    |
 
 
  ### 返回示例
 
 ``` 
   {
-    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJyb290Iiwic3ViIjoiand0IiwiZXhwIjoxNDkxODgyODk5fQ.Y2IyNjQzOGY1OTBmMjc4N2MxNzFlNTkyODc2ZGRlYTQ2YzIyNjQwODkzODJjYTgwMTE3NjRmZmYxMDdmOWZlYg"
+    "admin_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJyb290Iiwic3ViIjoiand0IiwiZXhwIjoxNDkxODgyODk5fQ.Y2IyNjQzOGY1OTBmMjc4N2MxNzFlNTkyODc2ZGRlYTQ2YzIyNjQwODkzODJjYTgwMTE3NjRmZmYxMDdmOWZlYg"
   }
 ```
 
@@ -30,7 +30,7 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----|
-|token|String|用户认证密钥|
+|admin_token|String|用户认证密钥|
 
 
  ### 错误状态码 
@@ -46,13 +46,13 @@
 ***
 
 ### 功能描述： 
-- token 过期更换
+- admin_token过期更换
 
 ### 请求URL： 
 - ` http://xx.com/back_end/api/v1/token/`
 
 ### 请求方式：
-- PATCH
+- PUT
 
 ### 参数： 
 
@@ -64,7 +64,7 @@
 
 ``` 
   {
-    "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJyb290Iiwic3ViIjoiand0IiwiZXhwIjoxNDkxODgyODk5fQ.Y2IyNjQzOGY1OTBmMjc4N2MxNzFlNTkyODc2ZGRlYTQ2YzIyNjQwODkzODJjYTgwMTE3NjRmZmYxMDdmOWZlYg"
+    "admin_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJyb290Iiwic3ViIjoiand0IiwiZXhwIjoxNDkxODgyODk5fQ.Y2IyNjQzOGY1OTBmMjc4N2MxNzFlNTkyODc2ZGRlYTQ2YzIyNjQwODkzODJjYTgwMTE3NjRmZmYxMDdmOWZlYg"
   }
 ```
 
@@ -72,7 +72,7 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----|
-|token|String|新的用户认证密钥|
+|admin_token|String|新的用户认证密钥|
 
 
  ### 错误状态码 
